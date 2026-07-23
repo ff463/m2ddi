@@ -1,0 +1,42 @@
+version: 1
+profile: paper
+paths:
+  third_party: E:/M2DDI-third-party
+  emergnn: E:/M2DDI-third-party/EmerGNN
+  graphmvp: E:/M2DDI-third-party/GraphMVP
+  moleculestm: E:/M2DDI-third-party/MoleculeSTM
+  model_cache: E:/M2DDI-models
+  raw_data: E:/M2DDI-data/raw
+  processed_data: E:/M2DDI-data/processed
+sources:
+  emergnn:
+    url: https://github.com/LARS-research/EmerGNN
+    revision: d33bb97a96cb77e2aa9ded44307674dd5e8ef78b
+    release: v1.0.0
+    drugbank_archive: data-DB.zip
+    twosides_archive: data-TS.zip
+  graphmvp:
+    url: https://github.com/chao1224/GraphMVP
+    revision: 80c42aff21ece462c951cfda110f8eaf866aea0c
+    checkpoint_variant: GraphMVP_G
+  moleculestm:
+    url: https://github.com/chao1224/MoleculeSTM
+    revision: 3cd986a1305eb9b07c57360417ddfa978cdcca72
+feature_encoding:
+  graph:
+    num_layer: 5
+    embedding_dim: 300
+    jk: last
+    gnn_type: gin
+    pooling: mean
+    output_dim: 256
+  text:
+    paper_model_id: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext
+    official_moleculestm_model_id: allenai/scibert_scivocab_uncased
+    max_length: 512
+    output_dim: 256
+kg:
+  max_path_length: 3
+  beam_width: 5
+splits: [S0, S1, S2]
+seeds: [1, 2, 3, 4, 5]

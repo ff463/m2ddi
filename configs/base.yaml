@@ -1,0 +1,26 @@
+seed: 42
+task: multiclass
+num_labels: 86
+model:
+  drug_embedding_dim: 256
+  hidden_dim: 128
+  query_dim: 256
+  atc_dim: 128
+  num_atc_tokens: 4096
+  atc_levels: 5
+  relation_dim: 128
+  relation_input_dim: 1024
+  num_relation_types: 32
+  num_structural_experts: 4
+  num_functional_experts: 4
+  num_relational_experts: 1
+  top_k: 5
+  relation_layers: 3
+  dropout: 0.3
+  balancing_step: 0.001
+training:
+  optimizer: adam
+  epochs: 100
+  learning_rate: 0.001
+  batch_size: 32
+  weight_decay: 0.0

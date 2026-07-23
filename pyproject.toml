@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m2ddi"
+version = "0.1.0"
+description = "Reproduction of M2DDI dynamic multimodal fusion for DDI prediction"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "pyyaml>=6.0",
+  "torch>=2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+features = [
+  "transformers>=4.38",
+  "huggingface-hub>=0.22",
+  "rdkit>=2023.9",
+]
+metrics = ["scikit-learn>=1.4"]
+
+[project.scripts]
+m2ddi-smoke = "m2ddi.smoke:main"
+m2ddi-train = "m2ddi.train:main"
+m2ddi-encode = "m2ddi.preprocessing.features:main"
+m2ddi-prepare = "m2ddi.preprocessing.prepare:main"
+m2ddi-evaluate = "m2ddi.evaluate:main"
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

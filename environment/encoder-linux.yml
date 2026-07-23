@@ -1,0 +1,19 @@
+name: m2ddi-encoders
+channels:
+  - pytorch
+  - pyg
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8
+  - pytorch=1.10.1
+  - cudatoolkit=11.3
+  - rdkit=2020.09.1
+  - pip
+  - pip:
+      - torch-geometric==2.0.3
+      - ogb==1.2.0
+      - transformers
+      - huggingface-hub
+      - tqdm
+
